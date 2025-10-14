@@ -47,7 +47,8 @@ A production-quality markdown presentation builder for developers and technical 
 
 ### 💾 Export Options
 - **Markdown**: Download your presentation as `.md` file
-- **HTML**: Export standalone HTML file with embedded styling
+- **HTML**: Export standalone HTML file with embedded styling and interactive charts (Chart.js)
+- **PDF**: High-quality PDF export with all content, charts, and styling preserved
 - **Clipboard**: Copy markdown to clipboard instantly
 
 ### 🎯 Additional Features
@@ -59,7 +60,7 @@ A production-quality markdown presentation builder for developers and technical 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 14+ 
+- Node.js 16+
 - npm or yarn
 
 ### Installation
@@ -77,10 +78,22 @@ npm install
 
 3. Start the development server:
 ```bash
-npm start
+npm run dev
 ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+### Build for Production
+
+To create a production build:
+```bash
+npm run build
+```
+
+To preview the production build:
+```bash
+npm run preview
+```
 
 ## 📖 Usage
 
@@ -134,6 +147,31 @@ color: #3b82f6
 # Thank You!
 ````
 
+### Export Your Presentation
+
+MarkSlide supports multiple export formats:
+
+#### Markdown Export
+- Downloads your presentation as a `.md` file
+- Preserves all formatting and content
+- Perfect for version control and sharing
+
+#### HTML Export
+- Creates a standalone HTML file
+- Includes embedded CSS and Chart.js
+- Interactive charts with animations
+- Keyboard navigation built-in
+- No external dependencies needed
+
+#### PDF Export
+- High-quality PDF with 1920x1080 resolution
+- All slides captured with charts and formatting
+- 2x scale for crisp output
+- Progress indicator during generation
+- Smart chart rendering (waits for animations to complete)
+
+**To export:** Click the Download button in the toolbar and select your format.
+
 ### Keyboard Shortcuts
 
 #### Editor Mode
@@ -151,8 +189,12 @@ color: #3b82f6
 ## 🏗️ Technical Architecture
 
 ### Built With
-- **React 18**: Component-based UI
-- **Recharts**: Interactive chart library
+- **React 18**: Component-based UI with TypeScript
+- **Vite**: Fast build tool and development server
+- **Recharts**: Interactive chart library for live preview
+- **Chart.js**: Chart rendering in exported HTML
+- **jsPDF**: PDF generation
+- **html2canvas**: High-quality slide capture
 - **Tailwind CSS**: Utility-first styling
 - **Lucide React**: Beautiful icons
 
@@ -172,44 +214,61 @@ color: #3b82f6
 ## 📁 Project Structure
 
 ```
-markslide/
+MarkSlide/
 ├── src/
 │   ├── components/
-│   │   ├── SlideRenderer.jsx
-│   │   ├── ChartRenderer.jsx
-│   │   └── Editor.jsx
+│   │   ├── ChartRenderer.tsx      # Renders line, bar, and area charts
+│   │   ├── EditorView.tsx         # Main editor interface with preview
+│   │   ├── GridView.tsx           # Thumbnail overview of all slides
+│   │   ├── PresentationMode.tsx   # Full-screen presentation view
+│   │   └── SlideRenderer.tsx      # Renders individual slides
+│   ├── config/
+│   │   └── themes.ts              # Theme configurations
+│   ├── constants/
+│   │   └── defaultMarkdown.ts     # Default presentation content
 │   ├── utils/
-│   │   ├── markdownParser.js
-│   │   └── formatInline.js
-│   ├── themes/
-│   │   └── themeConfig.js
-│   ├── App.jsx
-│   └── index.js
-├── public/
-└── package.json
+│   │   ├── exportUtils.ts         # HTML/Markdown export functions
+│   │   ├── formatInline.ts        # Inline markdown formatting
+│   │   ├── highlightCode.ts       # Syntax highlighting
+│   │   └── markdownParser.ts      # Parse markdown to slide objects
+│   ├── App.tsx                    # Main app component
+│   ├── main.tsx                   # App entry point
+│   └── index.css                  # Global styles
+├── index.html                     # HTML template
+├── package.json                   # Dependencies and scripts
+├── tsconfig.json                  # TypeScript configuration
+├── vite.config.ts                 # Vite configuration
+├── tailwind.config.js             # Tailwind CSS configuration
+└── postcss.config.js              # PostCSS configuration
 ```
 
 ## 🎨 Customization
 
 ### Adding a New Theme
 
-Edit the `themes` object in `App.jsx`:
+Edit the `themes` object in `src/config/themes.ts`:
 
-```javascript
+```typescript
 newTheme: {
   name: 'New Theme',
   bg: 'bg-custom-color',
   text: 'text-custom-color',
   accent: 'text-accent-color',
-  // ... other properties
+  secondary: 'text-secondary-color',
+  codeBg: 'bg-code-bg',
+  border: 'border-custom',
+  slidesBg: 'bg-slides-bg',
+  slidesText: 'text-slides-text',
+  slidesAccent: 'text-slides-accent',
+  codeTheme: 'custom'
 }
 ```
 
 ### Adding Chart Types
 
-Extend the `ChartRenderer` component to support additional Recharts components:
+Extend the `ChartRenderer` component in `src/components/ChartRenderer.tsx` to support additional Recharts components:
 
-```javascript
+```typescript
 case 'scatter':
   return <ScatterChart>...</ScatterChart>;
 ```
@@ -226,16 +285,20 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📝 Roadmap
 
+- [x] ~~PDF export~~ ✅ Completed
+- [x] ~~HTML export with charts~~ ✅ Completed
 - [ ] Mermaid diagram support
 - [ ] LaTeX math equation rendering
 - [ ] Drag-to-reorder slides in grid view
-- [ ] PDF export
 - [ ] Collaborative editing
 - [ ] Cloud storage integration
 - [ ] Custom CSS per slide
 - [ ] Presenter display (current + next slide + notes)
 - [ ] Slide transitions (fade, slide, zoom)
 - [ ] Image upload and management
+- [ ] Video embedding support
+- [ ] Custom themes creator
+- [ ] Slide templates library
 
 ## 📄 License
 
